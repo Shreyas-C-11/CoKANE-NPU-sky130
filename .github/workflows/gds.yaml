@@ -15,9 +15,10 @@ jobs:
       - name: Verify and materialize the qualified layout
         run: python scripts/verify-submission.py --materialize-dir .submission-build
       - name: Import exact qualified GDS, LEF and powered netlist
-        uses: TinyTapeout/tt-gds-action/custom_gds@ttsky26d
+        uses: TinyTapeout/tt-gds-action/custom_gds@ttsky26e
         with:
           pdk: sky130A
+          tools-ref: 21568ef7dc774bfadfd3ff6793f36f8437d088b2
           top_module: tt_um_cokane_soc
           gds_path: .submission-build/tt_um_cokane_soc.gds
           lef_path: .submission-build/tt_um_cokane_soc.lef
@@ -39,7 +40,7 @@ jobs:
           cmp .submission-build/tt_um_cokane_soc.lef tt_submission/tt_um_cokane_soc.lef
           cmp .submission-build/tt_um_cokane_soc.pnl.v tt_submission/tt_um_cokane_soc.v
           cp layout/manifest.json tt_submission/qualified-layout.json
-          cp evidence/qualification-ck-signoff-r4.json tt_submission/qualification.json
+          cp evidence/rv32i-ttsky26e.json tt_submission/qualification.json
       - name: Publish metadata and the qualified submission
         uses: actions/upload-artifact@v7
         with:
@@ -54,13 +55,15 @@ jobs:
     needs: gds
     runs-on: ubuntu-24.04
     steps:
-      - uses: TinyTapeout/tt-gds-action/precheck@ttsky26d
+      - uses: TinyTapeout/tt-gds-action/precheck@ttsky26e
+        with:
+          tools-ref: 21568ef7dc774bfadfd3ff6793f36f8437d088b2
   gl_test:
     needs: gds
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - uses: TinyTapeout/tt-gds-action/gl_test@ttsky26d
+      - uses: TinyTapeout/tt-gds-action/gl_test@ttsky26e
   viewer:
     needs: gds
     runs-on: ubuntu-24.04
@@ -68,4 +71,4 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: TinyTapeout/tt-gds-action/viewer@ttsky26d
+      - uses: TinyTapeout/tt-gds-action/viewer@ttsky26e

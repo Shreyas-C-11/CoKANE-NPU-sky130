@@ -4,7 +4,7 @@ project=$(cd "$(dirname "$0")/.." && pwd)
 cd "$project"
 tag=${1:?unique verification tag}; model=${2:-synthetic}; netlist=${3:-}
 [[ "$tag" =~ ^[A-Za-z0-9_-]+$ ]] || exit 2
-python3 scripts/check-frozen-prototype.py
+python3 scripts/check-frozen-prototype.py --rv32i
 work="$project/verification/signoff-$tag-$model"
 python3 scripts/prepare-signoff-inference.py "$work" "$model"
 export SIGNOFF_MODEL="$model" SIGNOFF_FIRMWARE="$work/firmware.hex" SIGNOFF_FIXTURE="$work/fixture.json"

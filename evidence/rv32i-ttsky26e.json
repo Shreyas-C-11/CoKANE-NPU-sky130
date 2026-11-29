@@ -1,0 +1,415 @@
+{
+  "result": "PASS",
+  "run": "closure3",
+  "shuttle": "ttsky26e",
+  "action_commit": "df73a1e7b52e940423ff55f9354b2b8140d38cb7",
+  "support_tools_commit": "21568ef7dc774bfadfd3ff6793f36f8437d088b2",
+  "librelane": "3.0.14",
+  "hardening_pdk": "8afc8346a57fe1ab7934ba5a6056ea8b43078e71",
+  "precheck_pdk": "0536d02d875c8f67dd7cca3902ac457e62f20005",
+  "tiles": "5x4",
+  "period_ns": 50,
+  "source_sha256": {
+    "src/cokane_wb.v": "9558ff2ac9d58f9b36aa6e293b0baad776d003bb17e925007b803329f4b3d914",
+    "src/config.json": "8960d89b928008b931a45f7b7289eef74d369578ee831f8df38ad855ff949627",
+    "src/mac_hybrid.sv": "fefa976f24c40ff309dac77b116e151c00a0d09351ec237d14fed692d0731fc1",
+    "src/mac_hybrid_datapath.vh": "e1ce7234d1d8f91b278ae45e36d56928bff5c7ea3abff69f79dd993a831bbe77",
+    "src/mac_residue7_check.sv": "f9d701066fd1334b0acfabc20287f75fc08df3f6276ea5165e770945eba481b7",
+    "src/mac_wb.v": "b49d699771f60fd672247d1fb02054f686e60437d63dece53db2957d51e2deeb",
+    "src/picorv32.v": "0836050971b3c6cdd28ac3b1e5719a67fb645161912bef1e472e63995ceb0622",
+    "src/secded_decoder.sv": "64d590d33b6a27c5b3f389877ca3cda7fba781f8b54c6b7a9d73d5773a26f63e",
+    "src/secded_encoder.sv": "4d14b3965504131ecfea1d854c5daea787d0dcb07de250c159408f7d3df88227",
+    "src/secded_functions.vh": "d3b8987bd5178992eb0dd24a3824058a19ecd5ac4c08b6c7bb143aec2def4508",
+    "src/signed_residue7.sv": "05845758feb41614a2ec2149ec52ade598f94cbe130bf43cd256965629bd7e0e",
+    "src/soc_core.v": "600d7ce278222d096385643fd57483b48e07582320a317a41e72a198de0bf1de",
+    "src/tt_um_cokane_soc.v": "6e974525166ee77ecbad4809bcedc65e5c1c537ab08ec49b72602596bfd9fdea",
+    "src/wb_decoder.v": "b5b0502e49c696c92dace7955cc3b5acbe2613826248aef36e670cf47a89f64d",
+    "info.yaml": "a88bb8321a35cd48ae02a884651f1a44f9f0af9da542a0c4581f0ab3bbd81b2a"
+  },
+  "source_id": "90d5213cbafeb1c05940c6790a440efd47f0f2ec01a717def069f49fce2f1a17",
+  "checks": {
+    "design__lint_error__count": 0,
+    "design__inferred_latch__count": 0,
+    "synthesis__check_error__count": 0,
+    "route__drc_errors": 0,
+    "magic__drc_error__count": 0,
+    "klayout__drc_error__count": 0,
+    "design__lvs_error__count": 0,
+    "route__antenna_violation__count": 0,
+    "design__max_slew_violation__count": 0,
+    "design__max_fanout_violation__count": 0,
+    "design__max_cap_violation__count": 0
+  },
+  "extracted_corners": {
+    "max_ff_n40C_1v95": {
+      "timing__setup__ws": 28.240536042336803,
+      "timing__hold__ws": 0.2984952369765562,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "max_ss_100C_1v60": {
+      "timing__setup__ws": 9.220965585416732,
+      "timing__hold__ws": 1.3751697947386308,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "max_tt_025C_1v80": {
+      "timing__setup__ws": 27.278141406668155,
+      "timing__hold__ws": 0.5764442419891023,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "min_ff_n40C_1v95": {
+      "timing__setup__ws": 28.32855452621842,
+      "timing__hold__ws": 0.29693481847131387,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "min_ss_100C_1v60": {
+      "timing__setup__ws": 10.057238881921005,
+      "timing__hold__ws": 1.3373555974504394,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "min_tt_025C_1v80": {
+      "timing__setup__ws": 27.405191780485808,
+      "timing__hold__ws": 0.5727690706067446,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "nom_ff_n40C_1v95": {
+      "timing__setup__ws": 28.28366954033102,
+      "timing__hold__ws": 0.29844738636284157,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "nom_ss_100C_1v60": {
+      "timing__setup__ws": 9.6269412944024,
+      "timing__hold__ws": 1.3552708228162829,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    },
+    "nom_tt_025C_1v80": {
+      "timing__setup__ws": 27.339708160106156,
+      "timing__hold__ws": 0.5745371008234635,
+      "timing__unannotated_net_filtered__count": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "design__max_fanout_violation__count": 0
+    }
+  },
+  "tests": {
+    "rtl_smoke": {
+      "tests": 1,
+      "sha256": "b06b00b5dc7a284af40d68e45afd2497c4c9b5bbe371cdded8834ddf9c52a5c0"
+    },
+    "gate_smoke": {
+      "tests": 1,
+      "sha256": "6af63ce7f089f6af9c6fa9d8c856c548aedd261877b791fda38d366df528cc39"
+    },
+    "cokane": {
+      "tests": 3,
+      "sha256": "f8e03471892ce2fb8cbcd183052efc7e37f4698dec4ea7c240bde2c7e2ce65f0"
+    },
+    "host": {
+      "tests": 1,
+      "sha256": "5886b7733b41af323ec0d8e6e404fd4c64816599e518419ff563d8461507cc9b"
+    },
+    "direct_inference": {
+      "tests": 1,
+      "sha256": "e264364cb59e9d5dcd818a4e75f4b3910a88aa270d71329d6d8e4d8f26dc60c0",
+      "hardware_phase_cycles": 13465571,
+      "cpu_only_reference_cycles": 7366063,
+      "tensor_counts": [
+        338,
+        50,
+        10
+      ],
+      "scores": [
+        7,
+        14,
+        0,
+        -6,
+        7,
+        -9,
+        -2,
+        0,
+        -11,
+        9
+      ],
+      "prediction": 1
+    },
+    "gate_smoke_shuttle_simulator": {
+      "tests": 1,
+      "sha256": "25c69f4c0e9dcbb3eec9cb36fc7d36f8483d190d6beabe6490bf409ed00ddb03",
+      "simulator": "Icarus Verilog 13.0, TinyTapeout v13.0 distribution"
+    },
+    "precheck": {
+      "tests": 17,
+      "sha256": "ae2b5b3bde1706c0e8cb645d008cf949bd8e01df91536ca705347a886bea6de4",
+      "cases": [
+        "Magic DRC",
+        "KLayout FEOL",
+        "KLayout BEOL",
+        "KLayout offgrid",
+        "KLayout pin label overlapping drawing",
+        "KLayout zero area",
+        "KLayout Checks",
+        "Pin check",
+        "Boundary check",
+        "Power pin check",
+        "Layer check",
+        "Cell name check",
+        "urpm/nwell check",
+        "hvtp/nwell check",
+        "lvtn/nwell check",
+        "Analog pin check",
+        "Verilog syntax check"
+      ],
+      "deck_sha256": "254058abb2699dde0e3a24054e70da98649453c466c25ddb4322b5c5ff424857"
+    },
+    "directed_system_instructions": {
+      "fence_then_ecall": true,
+      "fence_then_ebreak": true
+    },
+    "native_scheduler": {
+      "result": "PASS",
+      "cases": 30,
+      "scope": "Compiled C scheduler against a behavioral protocol model and independent tensor oracle; separate CPU RTL execution required",
+      "full_synthetic_profile": true,
+      "invalid_descriptor_zero_device_writes": true,
+      "timeout_and_hardware_error_abort": true
+    }
+  },
+  "rv32ui": {
+    "upstream": "1b3f8bd665d79e5985753a558dae4e3718e2edc8",
+    "passed": [
+      "add",
+      "addi",
+      "and",
+      "andi",
+      "auipc",
+      "beq",
+      "bge",
+      "bgeu",
+      "blt",
+      "bltu",
+      "bne",
+      "jal",
+      "jalr",
+      "lb",
+      "lbu",
+      "ld_st",
+      "lh",
+      "lhu",
+      "lui",
+      "lw",
+      "or",
+      "ori",
+      "sb",
+      "sh",
+      "simple",
+      "sll",
+      "slli",
+      "slt",
+      "slti",
+      "sltiu",
+      "sltu",
+      "sra",
+      "srai",
+      "srl",
+      "srli",
+      "st_ld",
+      "sub",
+      "sw",
+      "xor",
+      "xori"
+    ],
+    "excluded": [
+      "ma_data",
+      "fence_i"
+    ]
+  },
+  "pin_inference": {
+    "synthetic": {
+      "rtl": {
+        "result": "PASS",
+        "scope": "Compiled RV32I synthetic model through the chip pins, functional RTL simulation",
+        "model": "synthetic",
+        "simulator": "Verilator",
+        "tensor_counts": [
+          338,
+          50,
+          10
+        ],
+        "cycles": 20645828,
+        "external_reads": 1528182,
+        "external_writes": 67289,
+        "firmware_sha256": "6bbde62faacfce3dda2d2761d46880896b3d7035b5ccb4d7c480e715c2abdede",
+        "fixture_sha256": "8d958ff53e4953033ef0d086376dffe8887b32576ed579c17d07d69aec64052f",
+        "physical_timing_qualified": false
+      },
+      "gl": {
+        "result": "PASS",
+        "scope": "Compiled RV32I synthetic model through the chip pins, functional GL simulation",
+        "model": "synthetic",
+        "simulator": "Verilator",
+        "tensor_counts": [
+          338,
+          50,
+          10
+        ],
+        "cycles": 20645828,
+        "external_reads": 1528182,
+        "external_writes": 67289,
+        "firmware_sha256": "6bbde62faacfce3dda2d2761d46880896b3d7035b5ccb4d7c480e715c2abdede",
+        "fixture_sha256": "8d958ff53e4953033ef0d086376dffe8887b32576ed579c17d07d69aec64052f",
+        "physical_timing_qualified": false,
+        "netlist_sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50"
+      }
+    },
+    "zero": {
+      "rtl": {
+        "result": "PASS",
+        "scope": "Compiled RV32I zero model through the chip pins, functional RTL simulation",
+        "model": "zero",
+        "simulator": "Verilator",
+        "tensor_counts": [
+          338,
+          50,
+          10
+        ],
+        "cycles": 19289831,
+        "external_reads": 1423192,
+        "external_writes": 67289,
+        "firmware_sha256": "39c6517cb1b3a4c368cd46f2c9751975fcab5829b95305712e1729394bfc4827",
+        "fixture_sha256": "a590423fd06abc4ad34a3aede451915342755158406147ed28d49e8b7f094de3",
+        "physical_timing_qualified": false
+      },
+      "gl": {
+        "result": "PASS",
+        "scope": "Compiled RV32I zero model through the chip pins, functional GL simulation",
+        "model": "zero",
+        "simulator": "Verilator",
+        "tensor_counts": [
+          338,
+          50,
+          10
+        ],
+        "cycles": 19289831,
+        "external_reads": 1423192,
+        "external_writes": 67289,
+        "firmware_sha256": "39c6517cb1b3a4c368cd46f2c9751975fcab5829b95305712e1729394bfc4827",
+        "fixture_sha256": "a590423fd06abc4ad34a3aede451915342755158406147ed28d49e8b7f094de3",
+        "physical_timing_qualified": false,
+        "netlist_sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50"
+      }
+    }
+  },
+  "firmware": {
+    "architecture": "rv32i",
+    "abi": "ilp32",
+    "artifacts_sha256": {
+      "firmware.elf": "69d3c399f6979462006ca53c56c65cece6f5212a4554891f9de8df0560f8d930",
+      "firmware.bin": "f6c87c66112938f48155b34d9e42d20f13f59b1aa8d5b858acded7c95f54cf92",
+      "firmware.hex": "6bbde62faacfce3dda2d2761d46880896b3d7035b5ccb4d7c480e715c2abdede",
+      "fixture.json": "8d958ff53e4953033ef0d086376dffe8887b32576ed579c17d07d69aec64052f",
+      "inference_fixture.h": "9fe8478baa9879ed69c72d18fa9b7ef311f9625e8ec72082bbf5fc5047d1112d"
+    },
+    "inputs_sha256": {
+      "firmware/inference_start.S": "67d6a06084990d312d9c26db76b94d6d285b1ca73b1834ef6aa768216856deb1",
+      "firmware/inference_main.c": "efacd1acfa6e7ca7322556c77817d77cf55fed502d5236e61c36d5196382af37",
+      "firmware/cokane_scheduler.c": "0b643fe0f63cebf44b85571c75378e26a72578ac64dbdfae46f803ed3522e3fe",
+      "firmware/inference_runtime.c": "4e882b792f892d0d77b02a85e217e23166475c8a7605920f1984b767c38a8131",
+      "firmware/inference_reference.c": "abcd86c2d2e6245a1b8c74461dd740238ff7290abd3db03937cd20e17e32b2c1",
+      "firmware/cokane.h": "ad34d942bb3e98a0fc4b4929d3ec7ea794c702d05469244efff8542b134c1da0",
+      "firmware/cokane_scheduler.h": "d80c2bf8900b9f1e5cbf44cd81f9dbbb961140ba686e6ea95b1fabd8baea2113",
+      "firmware/inference.ld": "84452f22a393e3f3ed036f787a174bde8ddc005975828f48ef5165ee8b7e1082",
+      "scripts/build-inference.py": "fbd2458e375b5301569bfa263118bb7de2800766097bf4fa388c4a672cb16ca5",
+      "scripts/inference_fixture.py": "ce960f124e27695dcb7a47eb7b86b04953506a76bd873485656ed91f47d98666"
+    },
+    "compiler": "riscv-none-elf-gcc (xPack GNU RISC-V Embedded GCC x86_64) 15.2.0",
+    "compiler_sha256": "f0aeb21d7c8aeac5dbbccbcdc2b3c80ecff615a1d7f7f3db3b507836b1c1c398"
+  },
+  "layout": {
+    "layout/tt_um_cokane_soc.gds.gz": {
+      "sha256": "045533622a14fb86d7734d9e070459adc524b4252a95fe31b31e156918d86193",
+      "compressed": true,
+      "qualified_sha256": "54261edb25ad555f3ac77cc4e7d96c6816d1b69a0418f0f24882b8ee3e6215ea"
+    },
+    "layout/tt_um_cokane_soc.lef": {
+      "sha256": "1390ee811603b5f50c5d573102455696cb4209bff6ff774d4a885dac88f686b6",
+      "compressed": false,
+      "qualified_sha256": "1390ee811603b5f50c5d573102455696cb4209bff6ff774d4a885dac88f686b6"
+    },
+    "layout/tt_um_cokane_soc.pnl.v": {
+      "sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50",
+      "compressed": false,
+      "qualified_sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50"
+    }
+  },
+  "final_metrics_sha256": "7f2918d0474ae8b786e72d16d68bd33618f7cc651afa7afa9aa2466e4464a031",
+  "resolved_config_sha256": "db3c27de6a2fd829be2b8483986fd48707912651bf9a8cab076dcc6bf2ca2f36",
+  "precheck_input_sha256": {
+    "gds": "54261edb25ad555f3ac77cc4e7d96c6816d1b69a0418f0f24882b8ee3e6215ea",
+    "lef": "1390ee811603b5f50c5d573102455696cb4209bff6ff774d4a885dac88f686b6",
+    "v": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50"
+  },
+  "physical_implementation": {
+    "engine": "LibreLane Classic with two OpenROAD post-route repairs",
+    "die_bbox_um": [
+      0.0,
+      0.0,
+      856.52,
+      511.36
+    ],
+    "pre_fill_standard_cell_area_um2": 218341,
+    "pre_fill_core_utilization": 0.507135,
+    "flow_scripts_sha256": {
+      "scripts/qualified-flow.py": "1b00587378b4634a0426cee715bde6daf4be42ff2b6d28af784ec81870d57e90",
+      "scripts/rv32i-postroute.tcl": "6ea09749bd0bebf36ad974de497c784a50ababd98a50d5721516244de395da2a"
+    },
+    "checkpoint_replays_sha256": {
+      "first": {
+        "def": "863a0c5bf9136b343be95342e5bb469c1d45b0012a18b16d3420274bd4051894",
+        "pnl.v": "aa6ee6c9097a2c656f78f037cfcc5d3dd5e02f21510b7c9a741a5893dfc26ca1"
+      },
+      "second": {
+        "def": "f0b0884b2b0b31e0ceba68d0b160c845c9e0db5dcf1958ce90e13b32d2c6a009",
+        "pnl.v": "f9485e00d8ca97f54af978ca1cdd75409b4a10477a3f938d2b2d2750013fe0b0"
+      }
+    },
+    "lef_ports_matching_original": 45
+  },
+  "harness_sha256": {
+    "test/test.py": "046cedb44b30c0457ea6f73e2f16513a151c2ac35366a0c85c9bfed405b0447b",
+    "test_signoff/Makefile": "bc73078cec33bc20e28b584df78139c60cc939d8bc5c9b15a044edd2ba887efc",
+    "test_signoff/host_tb.v": "76b87b0c3d79db5dc70ea585b81b0d0eaa223e376d3ea80cabbb264ac6158866",
+    "test_signoff/test_host_inference.py": "e86533ffb333b9679ce882bc621a554e77405d28ba884b7782a0df916a115d85",
+    "test_inference/tb.v": "575760fdbb09315eba5dfa944f14625f9f09b7d5d7c61968ee20a8d4b2fc2db0",
+    "test_inference/test_inference.py": "d77c05d84e225c55edc6b025d0ba008bcf44ef7489cde4dee511ef84063c7a8c",
+    "test_cokane/test_cokane.py": "e8884390afeb6e5baf834898f98f7a4b631441f741814f4b99af0cfd10020d60",
+    "test_host/test_host.py": "4ab7b0838f1d2a864d4a54de14d067a7ea97fb2bf3cb116f3199580a8d72f875"
+  },
+  "host_images_sha256": {
+    "smoke.hex": "e6d20f9f123cd27e340b2ebe3f2542c7a3d0ae156da783a4aab65cb55b8661ab",
+    "inference.hex": "6bbde62faacfce3dda2d2761d46880896b3d7035b5ccb4d7c480e715c2abdede",
+    "expected.json": "9f2833c9a20b10fabf41c5ec3085de90bbf41bfb05d75300d66b9fece830e770"
+  }
+}

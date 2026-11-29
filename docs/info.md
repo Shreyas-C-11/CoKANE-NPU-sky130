@@ -1,9 +1,9 @@
 # How it works
 
-This SKY130 digital block combines a PicoRV32 RV32E CPU, [mac-sentry](https://github.com/Gargantuan5k/mac-sentry-ttsky26e), a signed MAC with
+This SKY130 digital block combines a PicoRV32 RV32I CPU with 32 integer registers, [mac-sentry](https://github.com/Gargantuan5k/mac-sentry-ttsky26e), a signed MAC with
 SECDED/residue checking, and a programmable CoKANE lookup-and-add engine.
 It occupies **5x4 tiles**, with a final GDS boundary of **856.52 x 511.36 um**
-(**0.437990 mm2**). The qualified core clock is **20 MHz** (50 ns period).
+(**0.437990 mm2**). The target core clock is **20 MHz** (50 ns period).
 
 CoKANE has one CPU-writable **64x6-bit LUT bank**, eight signed **12-bit partial
 sums**, a shared registered lookup/adder, one final signed six-bit saturation,
@@ -108,22 +108,21 @@ execution and PCB timing require a real-board smoke test and waveform review.
 
 ## Qualified layout and checks
 
-Release `cokane-20mhz-5x4-v0.2` passed full synthetic and zero-model compiled
-pin-host gate inference, basic gate firmware with both reset paths and a
-negative control, nine-corner extracted setup/hold and electrical checks,
-route/Magic/KLayout DRC, LVS, routed antenna checks and 15 local prechecks.
-Worst extracted setup/hold slacks were +0.419117 / +0.129389 ns.
+The ttsky26e RV32I layout passed setup and hold at 20 MHz across all nine
+extracted corners. Worst setup slack was +9.220966 ns and worst hold slack
+was +0.296935 ns. Routing, Magic and KLayout DRC, LVS, routed antenna,
+transition, fanout and capacitance checks all reported zero violations.
+All 17 checks in the shuttle's SKY130A precheck passed.
 
-The submission workflow imports that exact GDS, LEF and powered gate netlist
-through Tiny Tapeout's custom-GDS action. Hashes are checked before publishing
-the submission artifact. It does not rebuild the physical design. GitHub
-prechecks and gate tests run again on the imported artifact.
+The powered gate netlist passed the firmware test through both reset paths,
+including the upper 16 registers and the negative control. Full synthetic
+and zero-model runs through the chip pins matched all 338 first-layer outputs,
+50 second-layer outputs, ten classifier scores and the predicted class.
 
-See `NPU_Specs.md` (complete chip specification and qualification scope), `layout/manifest.json` and
-`evidence/qualification-ck-signoff-r4.json` for the precise architecture and
-qualification scope. Trained accuracy, speedup, silicon/radiation validation,
-SDF timing simulation and full-chip power/IR/EM or foundry release are outside
-this block qualification.
+The submission workflow verifies and imports the exact GDS, LEF and powered
+netlist listed in `layout/manifest.json`. The measured results and source hashes
+are in `evidence/rv32i-ttsky26e.json`. Timing was verified by extracted static
+timing analysis. Gate simulation was functional.
 
 # External hardware
 

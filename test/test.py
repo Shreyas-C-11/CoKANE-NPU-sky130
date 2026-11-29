@@ -82,11 +82,15 @@ def firmware():
     # Exercise host memory writes, reads and byte enables.
     p.li(2,0x12345678); p.store(2,10,4); p.load(3,10,4); check(3,0x12345678)
     p.li(2,0xab); p.store(2,10,5,byte=True); p.load(3,10,4); check(3,0x1234ab78)
+    # Keep both halves live to detect aliasing of the fifth register index bit.
+    for high in range(16,32):
+        p.addi(high,0,high)
+    for high in range(16,32):
+        check(high,high)
+    check(10,0x1000)
     p.li(2,0x600d600d); p.store(2,10); p.emit(0x0000006f)
     p.label('fail'); p.li(2,0xbad00bad); p.store(2,10); p.emit(0x0000006f)
-    words=p.finish()
-    assert all(((w>>7)&31)<16 for w in words if (w&127) in [0x13,0x37,3])
-    return words
+    return p.finish()
 
 async def tick(d,ctrl=0,data=0):
     d.clk.value=0; d.ui_in.value=ctrl; d.uio_in.value=data

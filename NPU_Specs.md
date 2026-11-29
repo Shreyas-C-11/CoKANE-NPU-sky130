@@ -1,6 +1,6 @@
 # CPU + MAC + CoKANE chip specification
 
-Revision 1.0 — 21 November 2026. Canonical specification for the frozen SKY130 integrated chip.
+The ttsky26e revision enables PicoRV32 registers x16–x31 and builds firmware for the ILP32 ABI. The RV32E qualification and its measured inference times are preserved below as historical results.
 
 ## Quick reference
 
@@ -10,7 +10,7 @@ Revision 1.0 — 21 November 2026. Canonical specification for the frozen SKY130
 | Footprint | 5×4 Tiny Tapeout tiles (20 tiles) |
 | Final GDS boundary | 856.52 × 511.36 µm; **437,990.0672 µm² = 0.4379900672 mm²** |
 | Clock / reset | Single rising-edge 20 MHz / 50 ns clock; synchronous active-low reset qualified by `ena` |
-| CPU | PicoRV32 Wishbone, 32-bit datapath/address, 16 integer registers, RV32E/ILP32E firmware |
+| CPU | PicoRV32 Wishbone, 32-bit datapath/address, 32 integer registers, RV32I/ILP32 firmware |
 | Separate MAC | Signed 8×8 product; signed 24-bit wrapping accumulator; SECDED storage and modulo-7 arithmetic checking |
 | CoKANE | One 64×6-bit writable LUT, one registered lookup/12-bit adder path, eight partial sums |
 | CoKANE limits | 1–8 lanes, 1–64 contributions, raw signed 4/6-bit input codes, signed 6-bit outputs |
@@ -64,11 +64,11 @@ The CPU executes all layer scheduling and external transfers. Tensor dimensions 
 
 ## CPU, boot and reset
 
-The instance in `src/soc_core.v` selects PicoRV32's Wishbone wrapper with 16 registers (`x0`–`x15`, `x0=0`) and dual-port register access. It disables counters, 64-bit counters, registers 16–31, multiplication, division, IRQ, compressed instructions, barrel shifting and two-stage shifting. PCPI, fast multiplication, trace, two-cycle ALU and two-cycle compare remain disabled defaults. Shifts are iterative. No complete ISA compliance certification or fixed IPC is claimed.
+The instance in `src/soc_core.v` selects PicoRV32's Wishbone wrapper with 32 registers (`x0`–`x31`, `x0=0`) and dual-port register access. It disables counters, 64-bit counters, multiplication, division, IRQ, compressed instructions, barrel shifting and two-stage shifting. PCPI, fast multiplication, trace, two-cycle ALU and two-cycle compare remain disabled defaults. Shifts are iterative. No complete ISA compliance certification or fixed IPC is claimed.
 
 Illegal-instruction and misalignment catching are disabled: firmware must use supported instructions and aligned accesses. The external MAC does not add a CPU MUL instruction. Interrupt input is tied low; completion is polled. Register-file zero initialization is disabled, so software must initialize the registers it uses.
 
-Reset PC and hardware stack-address parameter are zero. The host must serve valid instruction words starting at address `0x00000000`. Reference startup code sets SP to `_stack_top = 0x0003fff0`, clears `.bss`, then calls `main`; reset does not load a program automatically. Build firmware with `-march=rv32e -mabi=ilp32e`.
+Reset PC and hardware stack-address parameter are zero. The host must serve valid instruction words starting at address `0x00000000`. Reference startup code sets SP to `_stack_top = 0x0003fff0`, clears `.bss`, then calls `main`; reset does not load a program automatically. Build firmware with `-march=rv32i -mabi=ilp32`.
 
 The wrapper applies `rst_n & ena` as the active-low synchronous reset. Hold the design selected/enabled and apply clock edges with reset low; the host uses eight reset edges. Release reset while clock is low before continuing. There is no PLL or internal clock source.
 
@@ -111,7 +111,7 @@ Writes require `sel[0]`. Unknown words read zero; low two address bits are ignor
 
 ### Verification and limits
 
-The integrated firmware clears the accumulator, issues three signed MAC operations through the CPU, and checks both completion status and the successive sums of −12, 9,988 and −6,268. The gate-level simulation of the integrated chip passed this test. [Firmware test](test/test.py) · [Recorded gate-level result](evidence/gl-ck-signoff-r4-results.xml)
+The integrated firmware clears the accumulator, issues three signed MAC operations through the CPU, and checks both completion status and the successive sums of −12, 9,988 and −6,268. The gate-level simulation of the integrated chip passed this test. [Firmware test](test/test.py) · [RV32I gate-level result](evidence/rv32i-ttsky26e.json)
 
 The upstream MAC Sentry RTL regression injects faults into accumulator storage, the arithmetic candidate, the checker, and the commit path. A corrupted saved operand can feed both the arithmetic and prediction paths, allowing them to agree on a wrong result. Correlated faults can also make a wrong candidate match the predicted residue. After a successful check, corruption before SECDED encoding can store a wrong sum with a valid codeword. [Upstream fault model](https://github.com/Gargantuan5k/mac-sentry/blob/85ddffb1a075da11f08c6ae78307abfb2458ea0a/spec/hybrid_mac.md) · [Upstream fault-injection results](https://github.com/Gargantuan5k/mac-sentry/blob/85ddffb1a075da11f08c6ae78307abfb2458ea0a/research/hybrid_validation.md)
 
@@ -249,7 +249,62 @@ memory, stats = run('host/inference.hex', inference=True)
 
 Smoke results at host memory `0x1000` / `0x1004` must be `0x600d600d` / `0x1234ab78`. Inference compares all intermediate features and scores against `host/expected.json`, stopping after accelerator stage 4. Board SDK operation, free MCU memory and signal timing still require measurement on a physical board; protocol sequencing has passed RTL and powered-netlist co-simulation.
 
-## Final physical implementation and qualification
+## RV32I physical implementation for ttsky26e
+
+The SKY130A GDS measures **856.52 × 511.36 µm**. All 45 LEF port geometries and directions match the RV32E layout. Routed standard cells occupy approximately 218,341 µm² before final filler insertion, or 50.714% of the core.
+
+Tiny Tapeout's support tools generate the merged configuration using the 5×4 power-grid template. The LibreLane 3.0.14 Classic flow synthesizes the design, places the cells, builds the clock tree and routes it. Two post-route OpenROAD passes resize drivers and split overloaded branches. Each pass legalizes placement and reroutes affected nets before parasitic extraction. In the configured LibreLane environment, generate the input with `python tt/tt_tool.py --create-user-config --pdk sky130A`, then run `python scripts/qualified-flow.py src/config_merged.json rv32i runs/rv32i` with a fresh run directory. The qualification record gives the exact PDK and support-tool revisions. [Physical flow](scripts/qualified-flow.py) · [Post-route repairs](scripts/rv32i-postroute.tcl)
+
+Worst extracted setup and hold slack at 50 ns are **+9.220966 ns** and **+0.296935 ns**. All nine RC/PVT corners passed timing and electrical checks. Detailed routing, Magic/KLayout DRC, LVS and the routed antenna check passed, as did all 17 shuttle prechecks. The exact powered netlist completed synthetic inference in 20,645,828 cycles and zero-model inference in 19,289,831 cycles. Both matched every intermediate and final output. [RV32I qualification record](evidence/rv32i-ttsky26e.json) · [Layout manifest](layout/manifest.json)
+
+### Why the two routing repairs were needed
+
+The only synthesizable change was setting `ENABLE_REGS_16_31` to 1 in `src/soc_core.v`. The source guard checks that edit against the frozen RTL, firmware sources and fixture generator. The initial RV32I route already met the 50 ns clock period. Extracted signal transitions and fanout determined which cells and branches needed repair. The limits were 0.75 ns transition, 0.2 pF capacitance and fanout 10. [Source guard](scripts/check-frozen-prototype.py) · [Physical constraints](src/config.json)
+
+| Routed checkpoint | Physical change | Reported slew / fanout violations |
+|---|---|---:|
+| `wokwi` | Initial RV32I route in the 5×4 template | 169 / 4 |
+| `closure2` | Changed 36 cell masters and split four overloaded branches, moving their associated antenna diodes with the loads. Rerouted 201 affected signal nets. | 19 / 0 |
+| `closure3` | Retained delay ahead of a stronger driver at `hold4855`, changed the drivers at `hold5141` and `fanout840`, and rerouted 28 affected nets. | 0 / 0 |
+
+Each repair was replayed from its input checkpoint. In both cases the replay produced the same DEF and powered netlist bytes as the corresponding repair step. The record includes those hashes and the separate hashes for the final deliverables. Hardening and gate cell models used SKY130A revision `8afc8346a57fe1ab7934ba5a6056ea8b43078e71`. The shuttle precheck used revision `0536d02d875c8f67dd7cca3902ac457e62f20005` and Tiny Tapeout support tools `21568ef7dc774bfadfd3ff6793f36f8437d088b2`. [Qualification record](evidence/rv32i-ttsky26e.json)
+
+### Reproducing the RV32I checks
+
+From the repository root, the first command below needs only Python 3 and the checkout. It verifies the chip sources, distributed firmware images and layout hashes, then expands the qualified GDS. To rebuild the inference image, set `RISCV_TOOLCHAIN` to the xPack RISC-V GCC 15.2.0-1 installation directory. The build uses `-march=rv32i -mabi=ilp32`. The smoke image comes from the hand-assembled program in `test/test.py`. [Firmware builder](scripts/build-inference.py) · [Host image manifest](host/images.json)
+
+```sh
+python3 scripts/verify-submission.py --materialize-dir .submission-build
+python3 scripts/build-inference.py
+cmp verification/inference/firmware.hex host/inference.hex
+```
+
+In the project's Linux CAD environment, `scripts/test-inference.sh` runs the 30 native scheduler cases and the CPU simulation with host memory wait states. That simulation took 13,465,571 clocks for the accelerator phase and 7,366,063 for the CPU-only reference. The pin-level tests below use a separate host sequencer. Run them after building the firmware, with fresh tags, the project cocotb virtual environment, LibreLane devshell and hardening PDK available at the paths in the wrapper. The zero-model fixture replaces only the three read-only LUT tables in the synthetic firmware image. [Signoff wrapper](scripts/run-signoff-inference.sh) · [Pin-level oracle](test_signoff/test_host_inference.py)
+
+```sh
+for model in synthetic zero; do
+  bash scripts/run-signoff-inference.sh rv32i-rtl "$model"
+  bash scripts/run-signoff-inference.sh rv32i-gl "$model" "$PWD/layout/tt_um_cokane_soc.pnl.v"
+done
+```
+
+Both gate runs matched RTL in clock count, external reads and writes, 338 first-layer outputs, 50 second-layer outputs, ten scores and argmax. The separate Icarus 13.0 smoke test wrote distinct values to all 16 upper registers, checked for register aliasing, booted through both reset paths and rejected a deliberately incorrect expectation. [Smoke test](test/test.py) · [Measured results](evidence/rv32i-ttsky26e.json)
+
+The additional ISA run assembled 40 upstream `isa/rv32ui` programs at revision `1b3f8bd665d79e5985753a558dae4e3718e2edc8` with the project linker script and ran them on the integrated RTL in `test_inference/tb.v`. The test adapter booted at zero and wrote either the pass signature `0x600d600d` or the failing test number to host address `0x30000`. It failed on a trap, a wrong signature or a 100,000-clock timeout. The aligned-access profile excluded `ma_data`, and `fence_i` requires the separate Zifencei extension. Two directed programs also checked ordered memory accesses across FENCE followed by ECALL or EBREAK. The qualification record lists the cases. The downloaded suite and one-off adapters live in the local ignored `verification/rv32ui/` directory. [Integrated testbench](test_inference/tb.v) · [ISA results](evidence/rv32i-ttsky26e.json)
+
+### Submission and evidence
+
+To repeat the shuttle precheck locally after materializing the layout, use a checkout of the support-tools revision above with its precheck dependencies installed. Set `TT_TOOLS` to its absolute path and `PRECHECK_PDK_ROOT` to the directory containing the precheck revision's `sky130A/`. The deck discovers the project metadata from the GDS path and reads the LEF and Verilog files alongside it. It writes the check-by-check result to `$TT_TOOLS/precheck/reports/results.xml`.
+
+```sh
+gds="$PWD/.submission-build/tt_um_cokane_soc.gds"
+cp .submission-build/tt_um_cokane_soc.pnl.v .submission-build/tt_um_cokane_soc.v
+(cd "$TT_TOOLS/precheck" && PDK=sky130A PDK_ROOT="$PRECHECK_PDK_ROOT" python precheck.py --gds "$gds" --tech sky130A)
+```
+
+The ttsky26e GDS workflow reads `layout/manifest.json` and `evidence/rv32i-ttsky26e.json`, materializes the qualified GDS, LEF and powered netlist, and imports them with the shuttle's custom-GDS action. Its precheck and gate jobs consume the packaged copies. The recorded run was local. The full run directories, simulator logs and submission ZIP are ignored by Git. In the qualification workspace the ZIP is at `runs/rv32i-ttsky26e-input/cokane-rv32i-ttsky26e.zip`. It includes the layout, PDK and timing metadata, qualification record and test reports. Board and silicon measurements remain open. [Submission workflow](.github/workflows/gds.yaml) · [Layout manifest](layout/manifest.json)
+
+## Historical RV32E physical implementation and qualification
 
 The final GDS `prBoundary` is (0,0)–(856.52,511.36) µm. Core bounds are (2.76,2.72)–(853.76,508.64) µm. Reported functional standard-cell area including clock/timing repairs and taps is approximately **201,546 µm²**, or **46.8126%** of approximately 430,538 µm² core area. Filler occupies approximately 228,992 µm². Filler-inclusive instance area is not logic utilization. No SRAM macros are instantiated. Reducing the footprint would require a new physical implementation and qualification.
 
@@ -281,11 +336,11 @@ Qualification record: [evidence/qualification-ck-signoff-r4.json](evidence/quali
 | LEF | `39ca7de3fa7dd34244f89f14b89071960c66ba4f8d4b21ee75dbacf109d4a70f` |
 | Powered netlist | `10efb99a1ce91ff7275b61e7382946c9d37c505203e5d66527ca3cbd95ce4665` |
 
-`layout/manifest.json` additionally binds the compressed GDS stored in Git. The preserved qualified release archive contains verified source history, reports and a portable physical checkpoint. Any rebuilt GDS needs fresh qualification even when its RTL is unchanged.
+The manifest at the RV32E release tag additionally binds its compressed GDS. The preserved qualified release archive contains verified source history, reports and a portable physical checkpoint. Any rebuilt GDS needs fresh qualification even when its RTL is unchanged.
 
-## Verification and reproduction
+## Historical RV32E verification and reproduction
 
-Run from the repository root in the pinned Linux CAD environment; install dependencies/PDK externally. Generated CAD runs, tool installations and virtual environments do not belong in Git.
+For the RV32E release, run from its tagged repository root in the pinned Linux CAD environment; install dependencies/PDK externally. Generated CAD runs, tool installations and virtual environments do not belong in Git.
 
 ```sh
 python3 scripts/verify-submission.py
@@ -293,15 +348,15 @@ bash scripts/test-cokane.sh
 bash scripts/test-cokane-cpu.sh
 bash scripts/test-cokane-negative.sh
 bash scripts/test-inference.sh
+bash scripts/synth-cokane.sh
 bash scripts/test-cokane-synth-gl.sh
-python3 scripts/qualify.py ck-signoff-r4
 ```
 
-The first command verifies frozen source, host image and qualified layout hashes without rerunning hardening. Qualification replay needs the original generated run reports or restored release checkpoint; a source-only clone does not contain every ignored CAD output. `scripts/package-qualified.py` packages an existing passing run; `scripts/restore-checkpoint.py` materializes portable checkpoint paths. Rebuilt results must be independently qualified.
+The first command verifies frozen source, host image and qualified layout hashes without rerunning hardening. RV32E qualification replay with `scripts/qualify.py ck-signoff-r4` needs the original checkout and its reports or restored release checkpoint; a source-only clone does not contain every ignored CAD output. `scripts/package-qualified.py` packages an existing passing run; `scripts/restore-checkpoint.py` materializes portable checkpoint paths. Rebuilt results must be independently qualified.
 
 Verification includes arithmetic cancellation that detects the original intermediate saturation bug, both signed extremes, final-term handling, all lane counts, supported input precisions, invalid commands/addresses/configuration, atomic missing-data rejection, byte enables, reset/abort, held requests, pooling and counters. A deliberately broken saturation mutant is rejected. Thirty native-C scheduler cases cover descriptors and runtime cleanup; full compiled CPU inference compares every intermediate tensor against an independent Python oracle. Evidence under `evidence/cokane/` records the earlier prototype tests separately from final routed qualification.
 
-### Measured inference latency
+### Historical RV32E inference latency
 
 | Simulation configuration | Measured cycles | Nominal time at 20 MHz |
 |---|---:|---:|
@@ -325,11 +380,11 @@ Configurations have different host costs and instrumentation. Times are cycle co
 | `test/`, `test_cokane/`, `test_inference/`, `test_host/` | Verification sources; see actual scripts for entry points |
 | `scripts/`, `.github/workflows/` | Reproduction, validation, packaging and CI |
 | `evidence/` | Artifact-bound machine-readable qualification and historical test records |
-| `licenses/`, `tt/` | License notices and upstream Tiny Tapeout support submodule |
+| `licenses/`, `tt/` | License notices and vendored Tiny Tapeout support tools |
 
 Redundant development READMEs and separate signoff/submission narratives were consolidated into this document. Their previous versions remain in Git history; the local workspace also preserves a pre-cleanup archive. Existing evidence and release archives are historical records and are not rewritten to match new prose.
 
-The GDS workflow uses the official [custom-GDS action](https://github.com/TinyTapeout/tt-gds-action/blob/ttsky26d/custom_gds/action.yml), importing the exact qualified layout rather than running ordinary RTL hardening. It materializes the compressed GDS, validates hashes, supplies pinned model metadata and produces `tt_submission`. GitHub Pages is configured to use Actions for the viewer.
+The GDS workflow uses the official [custom-GDS action](https://github.com/TinyTapeout/tt-gds-action/blob/ttsky26e/custom_gds/action.yml), importing the exact qualified layout rather than running ordinary RTL hardening. It materializes the compressed GDS, validates hashes, supplies pinned model metadata and produces `tt_submission`. GitHub Pages is configured to use Actions for the viewer.
 
 Before any future authorized submission, require passing checks on **the exact selected Git SHA**:
 

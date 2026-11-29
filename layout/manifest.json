@@ -1,25 +1,25 @@
 {
-  "qualified_tag": "cokane-20mhz-5x4-v0.2",
-  "qualified_commit": "f597a5231d43dd7ae9e46341f9d40d4e490d904e",
-  "qualification_record": "evidence/qualification-ck-signoff-r4.json",
+  "run": "closure3",
+  "source_id": "90d5213cbafeb1c05940c6790a440efd47f0f2ec01a717def069f49fce2f1a17",
+  "qualification_record": "evidence/rv32i-ttsky26e.json",
   "pdk": "sky130A",
   "pdk_revision": "8afc8346a57fe1ab7934ba5a6056ea8b43078e71",
   "tiles": "5x4",
   "files": {
     "layout/tt_um_cokane_soc.gds.gz": {
-      "sha256": "785e77931a183faeae205ca03ff8d1cf64a560d292060c7eed94df906eb16021",
-      "qualified_sha256": "d165be9884d91be828dd27547ccb93793f2321a548b22bcfca44ab19d8b8d769",
-      "compressed": true
+      "sha256": "045533622a14fb86d7734d9e070459adc524b4252a95fe31b31e156918d86193",
+      "compressed": true,
+      "qualified_sha256": "54261edb25ad555f3ac77cc4e7d96c6816d1b69a0418f0f24882b8ee3e6215ea"
     },
     "layout/tt_um_cokane_soc.lef": {
-      "sha256": "39ca7de3fa7dd34244f89f14b89071960c66ba4f8d4b21ee75dbacf109d4a70f",
-      "qualified_sha256": "39ca7de3fa7dd34244f89f14b89071960c66ba4f8d4b21ee75dbacf109d4a70f",
-      "compressed": false
+      "sha256": "1390ee811603b5f50c5d573102455696cb4209bff6ff774d4a885dac88f686b6",
+      "compressed": false,
+      "qualified_sha256": "1390ee811603b5f50c5d573102455696cb4209bff6ff774d4a885dac88f686b6"
     },
     "layout/tt_um_cokane_soc.pnl.v": {
-      "sha256": "10efb99a1ce91ff7275b61e7382946c9d37c505203e5d66527ca3cbd95ce4665",
-      "qualified_sha256": "10efb99a1ce91ff7275b61e7382946c9d37c505203e5d66527ca3cbd95ce4665",
-      "compressed": false
+      "sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50",
+      "compressed": false,
+      "qualified_sha256": "8654ce7686e1a77845583d00f9d27467ff92dd559c1548772ed2c52a563b3f50"
     }
   }
 }

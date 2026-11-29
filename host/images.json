@@ -1,10 +1,11 @@
 {
-  "frozen_release": "cokane-20mhz-5x4-v0.2",
   "sha256": {
-    "smoke.hex": "890b1df28eadefd74ea07cfc83d4e55832b1130177ef42b9ea7bba4350a0ae31",
-    "inference.hex": "05f89efa37cacfea317fb34db4b4d498066069f300efab1a3ecf6490bea0251d",
+    "smoke.hex": "e6d20f9f123cd27e340b2ebe3f2542c7a3d0ae156da783a4aab65cb55b8661ab",
+    "inference.hex": "6bbde62faacfce3dda2d2761d46880896b3d7035b5ccb4d7c480e715c2abdede",
     "expected.json": "9f2833c9a20b10fabf41c5ec3085de90bbf41bfb05d75300d66b9fece830e770"
   },
   "smoke_source": "test/test.py:firmware",
-  "inference_source": "qualified release firmware-evidence/original/firmware.hex"
+  "inference_source": "scripts/build-inference.py",
+  "architecture": "rv32i",
+  "abi": "ilp32"
 }

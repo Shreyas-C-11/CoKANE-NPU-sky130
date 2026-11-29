@@ -1,4 +1,4 @@
-"""Observe real compiled RV32E execution; no Python-generated CPU instructions."""
+"""Observe real compiled RV32I execution; no Python-generated CPU instructions."""
 import json,pathlib
 import cocotb
 from cocotb.triggers import Timer
@@ -42,7 +42,7 @@ async def compiled_cpu_inference(d):
     assert stats['compute_cycles']==34486
     assert int(d.npu_reads.value)==stats['mmio_reads']+1 # main's ID probe.
     assert int(d.npu_writes.value)==stats['mmio_writes']
-    record={'result':'PASS','scope':'Compiled RV32E C scheduler on CPU+MAC+CoKANE RTL with simulation-only external RAM and deterministic randomized wait states','trained_model_accuracy_verified':False,'fixture_seed':fixture['seed'],'tensor_counts':[338,50,10],'scores':fixture['expected_scores'],'prediction':words[3],'simulator':cocotb.SIM_NAME,'clock_hz':20000000,'cpu_cycles':int(d.cycles.value),'external_reads_including_instruction_fetch':int(d.external_reads.value),'external_writes':int(d.external_writes.value),'external_wait_cycles':int(d.wait_cycles.value),'statistics':stats}
+    record={'result':'PASS','scope':'Compiled RV32I C scheduler on CPU+MAC+CoKANE RTL with simulation-only external RAM and deterministic randomized wait states','trained_model_accuracy_verified':False,'fixture_seed':fixture['seed'],'tensor_counts':[338,50,10],'scores':fixture['expected_scores'],'prediction':words[3],'simulator':cocotb.SIM_NAME,'clock_hz':20000000,'cpu_cycles':int(d.cycles.value),'external_reads_including_instruction_fetch':int(d.external_reads.value),'external_writes':int(d.external_writes.value),'external_wait_cycles':int(d.wait_cycles.value),'statistics':stats}
     record['hardware_phase_cycles']=int(d.hardware_phase_cycles.value)
     record['cpu_only_reference_cycles']=int(d.cpu_reference_cycles.value)
     record['hardware_phase_ms']=record['hardware_phase_cycles']/20000
@@ -50,5 +50,5 @@ async def compiled_cpu_inference(d):
     record['comparison_scope']='Instrumented accelerator scheduler versus straightforward CPU-only arithmetic with identical signed data/tables and range scans; specified simulation RAM waits, no speedup assumption'
     record['simulation_inference_ms']=record['cpu_cycles']/20000
     record['accelerator_busy_ms']=stats['compute_cycles']/20000
-    (ROOT/'evidence/cokane/inference-validation.json').write_text(json.dumps(record,indent=2)+'\n')
+    (ROOT/'verification/inference/inference-validation.json').write_text(json.dumps(record,indent=2)+'\n')
     d._log.info('COMPILED_CPU_INFERENCE_PASS cycles=%d compute=%d scores=%s',record['cpu_cycles'],stats['compute_cycles'],fixture['expected_scores'])

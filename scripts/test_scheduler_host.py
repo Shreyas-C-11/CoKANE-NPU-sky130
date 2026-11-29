@@ -157,7 +157,7 @@ def main():
         cases+=1
     assert lib.ck_argmax(array([-4,-2,-2,-8]),4)==1
     result={'result':'PASS','cases':cases,'scope':'Compiled C scheduler against a behavioral protocol model and independent tensor oracle; separate CPU RTL execution required','full_synthetic_profile':True,'invalid_descriptor_zero_device_writes':True,'timeout_and_hardware_error_abort':True}
-    (ROOT/'evidence/cokane/scheduler-host-validation.json').write_text(json.dumps(result,indent=2)+'\n')
+    (ROOT/'verification/inference/scheduler-host-validation.json').write_text(json.dumps(result,indent=2)+'\n')
     print('SCHEDULER_HOST_PASS',cases)
 
 if __name__=='__main__':main()

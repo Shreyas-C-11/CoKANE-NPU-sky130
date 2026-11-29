@@ -1,6 +1,6 @@
 """Bind CPU inference observations, firmware and RTL to the same verified build."""
 import hashlib,json,pathlib,xml.etree.ElementTree as ET
-root=pathlib.Path(__file__).resolve().parents[1];p=root/'evidence/cokane'
+root=pathlib.Path(__file__).resolve().parents[1];p=root/'verification/inference'
 load=lambda f:json.loads(f.read_text())
 sha=lambda f:hashlib.sha256(f.read_bytes()).hexdigest()
 build=load(p/'inference-build.json');result=load(p/'inference-validation.json');host=load(p/'scheduler-host-validation.json')
